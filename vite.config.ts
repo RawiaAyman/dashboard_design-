@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
 
     // Required for GitHub Pages deployment
-    base: '/reliance-hub/',
+    base: '/dashboard_design-/',
 
     server: API_PROXY_TARGET
       ? {
