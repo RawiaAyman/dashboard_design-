@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-*/
+coverage/
+*.tsbuildinfo
+
+# Environment files (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# Confidential data: never commit real company data
+private-data/
+legacy/
+*dashboard*.html
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+*.parquet
+*.db
+*.sqlite
+*.bak
+*.zip
+
+# Logs, temporary files, editor and OS artifacts
+*.log
+*.tmp
+tmp/
+.cache/
+.vite/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

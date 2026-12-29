@@ -1,0 +1,324 @@
+/* Surface & Card Architecture */
+.sp-card {
+  background: color-mix(in srgb, #fff 78%, #f7f5f0);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 24px -16px rgb(31 45 61 / 0.25);
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+  --glass: color-mix(in srgb, var(--color-card) 78%, var(--color-page));
+}
+
+.sp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 1rem 1rem 0.65rem;
+}
+.sp-toolbar h2 {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  outline: none;
+}
+.sp-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.sp-btn:hover:not(:disabled) {
+  background: var(--color-page);
+}
+.sp-btn:focus-visible,
+.sp-search input:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-navy) 50%, transparent);
+}
+.sp-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sp-btn.icon {
+  width: 2.25rem;
+  padding: 0;
+}
+.sp-btn.primary {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #fff;
+}
+.sp-btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-navy) 90%, transparent);
+}
+.sp-btn[hidden] {
+  display: none;
+}
+
+.sp-navgroup {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.sp-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sp-search > svg {
+  position: absolute;
+  left: 0.7rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+.sp-search input {
+  height: 2.25rem;
+  width: 14rem;
+  max-width: 100%;
+  padding: 0 2rem 0 2.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-card);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  outline: none;
+}
+.sp-search input::placeholder {
+  color: var(--color-muted);
+}
+.sp-search button {
+  position: absolute;
+  right: 0.35rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.sp-search button svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.sp-search button:hover {
+  background: color-mix(in srgb, var(--color-navy) 10%, transparent);
+  color: var(--color-ink);
+}
+.sp-search.has-value button {
+  display: inline-flex;
+}
+
+/* KPI Wave Cards (Details & Vendor/Material Shared Visual Identity) */
+.kc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.kc-first {
+  grid-column: span 2;
+}
+@media (min-width: 1024px) {
+  .kc-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .kc-first {
+    grid-column: auto;
+  }
+}
+
+.kc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.95rem 2.85rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--c) 22%, #fff);
+  background: linear-gradient(160deg, #fff 38%, color-mix(in srgb, var(--c) 9%, #fff));
+  box-shadow: 0 6px 18px -14px rgb(31 45 61 / 0.35);
+  overflow: hidden;
+}
+.kc-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.kc-ic {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px var(--c);
+}
+.kc-ic svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.kc-main {
+  min-width: 0;
+  flex: 1;
+}
+.kc-t {
+  font-size: 0.8125rem;
+  line-height: 1.15rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.kc-v {
+  margin: 0.1rem 0 0;
+  font-size: 1.85rem;
+  line-height: 2.1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kc-pill {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 72%, #000);
+}
+.kc-wave {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2.85rem;
+  border-radius: 0 0 17px 17px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.kc-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vendor & Material Specific KPI Wave Card Enhancements */
+.vm-kpi-card {
+  padding: 1.15rem 1.25rem 3.4rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--c) 26%, #e8e3da);
+  background: linear-gradient(155deg, #ffffff 30%, color-mix(in srgb, var(--c) 11%, #ffffff));
+  box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--c) 45%, rgb(31 45 61 / 0.25));
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.vm-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--c) 55%, rgb(31 45 61 / 0.3));
+}
+.vm-kpi-card .kc-ic {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--c) 75%, transparent);
+}
+.vm-kpi-card .kc-ic svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.vm-kpi-card .kc-t {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  letter-spacing: 0.01em;
+}
+.vm-kpi-card .kc-v {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  margin-top: 0.15rem;
+}
+.vm-kpi-card .kc-wave {
+  height: 3.35rem;
+}
+
+.kpi-click {
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
+  outline: none;
+}
+.kpi-click:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--c) 65%, transparent);
+}
+.kpi-click.kpi-active {
+  border-color: var(--c) !important;
+  box-shadow: 0 0 0 2px var(--c) !important;
+  background: color-mix(in srgb, var(--c) 12%, #fff) !important;
+}
+.kpi-active::after {
+  content: "Filtering table";
+  position: absolute;
+  top: 0.55rem;
+  left: 0.85rem;
+  padding: 0 0.5rem;
+  border-radius: 9px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  z-index: 3;
+}
+
+.sp-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.sp-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: #174668;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s;
+}
+.sp-dl svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.sp-dl:hover {
+  background: color-mix(in srgb, #174668 10%, transparent);
+}

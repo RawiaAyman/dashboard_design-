@@ -1,0 +1,184 @@
+/* Clean Read-Only Summary Tables (Top Vendors / Top Materials) */
+.vm-summary-scroll {
+  max-height: 21.5rem;
+  overflow-y: auto;
+  overflow-x: auto;
+  margin: 0 1rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+}
+.vm-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.vm-summary-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: #EAEAD7;
+  color: var(--color-ink);
+  font-weight: 700;
+  padding: 0.65rem 0.75rem;
+  white-space: nowrap;
+  border-bottom: 1px solid #dcdcc4;
+}
+.vm-summary-table tbody tr {
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.12s ease;
+}
+.vm-summary-table tbody tr:last-child {
+  border-bottom: none;
+}
+.vm-summary-table tbody tr:hover {
+  background-color: var(--color-page);
+}
+.vm-summary-table td {
+  padding: 0.6rem 0.75rem;
+  vertical-align: middle;
+}
+
+/* Expandable Enterprise Tables (Material Price Comparison & Buyer vs. Vendors) */
+.vm-exp-scroll {
+  margin: 0 1rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+}
+.vm-exp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84375rem;
+}
+.vm-exp-table thead th {
+  background: #EAEAD7;
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.72rem 0.875rem;
+  white-space: nowrap;
+  border-bottom: 1px solid #dcdcc4;
+}
+.vm-parent-row {
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.vm-parent-row:hover {
+  background-color: #faf8f3;
+}
+.vm-parent-row.is-expanded {
+  background-color: #f6f4ee;
+  border-bottom-color: #dfd9ce;
+}
+.vm-parent-row td {
+  padding: 0.75rem 0.875rem;
+  vertical-align: middle;
+}
+.vm-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.4rem;
+  color: var(--color-muted);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s, color 0.15s;
+}
+.vm-parent-row:hover .vm-chevron {
+  background: color-mix(in srgb, var(--color-navy) 10%, transparent);
+  color: var(--color-navy);
+}
+.vm-parent-row.is-expanded .vm-chevron {
+  transform: rotate(90deg);
+  background: color-mix(in srgb, var(--color-navy) 12%, transparent);
+  color: var(--color-navy);
+}
+
+/* Expanded Nested Drawer Row */
+.vm-detail-row {
+  background-color: #F4F2EC;
+  border-bottom: 1px solid #dcd6ca;
+}
+.vm-detail-row[hidden] {
+  display: none;
+}
+.vm-detail-cell {
+  padding: 0 !important;
+}
+.vm-detail-inner {
+  padding: 0.9rem 1.25rem 1.15rem 2.1rem;
+  border-left: 3px solid var(--color-navy);
+  background: linear-gradient(180deg, #f3f1eb 0%, #f7f5f0 100%);
+  animation: vm-slide-down 180ms ease-out both;
+}
+@keyframes vm-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.vm-nested-heading {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.vm-nested-wrap {
+  border: 1px solid #e2ddd2;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  background: #ffffff;
+  box-shadow: 0 2px 8px -4px rgb(31 45 61 / 0.12);
+}
+.vm-nested-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.vm-nested-table thead th {
+  background: #eeece4;
+  color: var(--color-muted);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2ddd2;
+}
+.vm-nested-table tbody tr {
+  border-bottom: 1px solid #f0ede6;
+}
+.vm-nested-table tbody tr:last-child {
+  border-bottom: none;
+}
+.vm-nested-table tbody tr:hover {
+  background-color: #faf9f6;
+}
+.vm-nested-table td {
+  padding: 0.52rem 0.75rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .sp-search {
+    flex: 1 1 100%;
+  }
+  .sp-search input {
+    width: 100%;
+  }
+  .vm-detail-inner {
+    padding: 0.75rem 0.75rem 0.95rem 0.95rem;
+  }
+}

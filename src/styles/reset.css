@@ -1,0 +1,18 @@
+/* Minimal base reset the design was built on. */
+*, ::before, ::after { box-sizing: border-box; border: 0 solid var(--color-line); }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: var(--font-sans); }
+body { margin: 0; line-height: inherit; background-color: var(--color-page); font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; }
+ul, ol { list-style: none; }
+b, strong { font-weight: bolder; }
+small { font-size: 80%; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+button, input, select { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background: transparent; }
+button:not(:disabled) { cursor: pointer; }
+input::placeholder { color: var(--color-muted); }
+img, svg { display: block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }

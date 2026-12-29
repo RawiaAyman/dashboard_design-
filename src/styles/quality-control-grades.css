@@ -1,0 +1,47 @@
+/* Material grades, admixture analysis & vendor-grade dialog */
+.qc-grade-plot { display: grid; grid-template-columns: 3rem 1fr; flex: 1; padding: 1.75rem 1.25rem 0 .75rem; min-height: 17rem; }
+.qc-grade-axis, .qc-grade-area { position: relative; margin-bottom: 2rem; }
+.qc-grade-axis span { position: absolute; right: .5rem; transform: translateY(50%); font-size: .6875rem; font-weight: 700; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.qc-grade-cols { position: absolute; inset: 0; display: flex; }
+.qc-grade-col { flex: 1; position: relative; display: flex; justify-content: center; align-items: flex-end; }
+.qc-grade-bar { position: relative; width: min(4.5rem, 60%); border-radius: 5px 5px 0 0; transition: height .45s cubic-bezier(.4,0,.2,1); }
+.qc-grade-bar b { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: .8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qc-grade-col > span { position: absolute; top: calc(100% + .5rem); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.qc-kpis { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem clamp(3.5rem, calc(100% - 16.5rem), 12rem); padding: .25rem 1.25rem .75rem; }
+.qc-kpi { position: relative; padding-left: 1.05rem; min-width: 0; }
+.qc-kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 999px; background: var(--c); }
+.qc-kpi strong small { font-size: .875rem; font-weight: 600; color: var(--color-muted); margin-left: .2rem; }
+.qc-kpi p { font-size: .8125rem; font-weight: 600; color: var(--color-muted); }
+.qc-kpi strong { display: block; font-size: 1.875rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.qc-pie-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: .5rem .75rem 1rem; }
+.qc-pie-wrap svg { width: 100%; max-width: 28rem; height: auto; font-family: var(--font-sans); }
+.qc-head-btn { display: inline-flex; align-items: center; gap: .4rem; }
+.qc-head-btn svg { width: 1rem; height: 1rem; }
+.qc-alert { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .35rem; border-radius: 999px; background: #ad3523; color: #fff; font-size: .6875rem; font-weight: 800; line-height: 1; }
+.qc-alert[hidden] { display: none; }
+#qc-vg-seg .qc-alert { margin-left: .4rem; }
+.qc-vendors li.new { margin: 0 -1.1rem; padding-inline: calc(1.1rem - 4px) 1.1rem; border-left: 4px solid #e9a100; background: #fdf1dc; }
+.qc-new-tag { display: block; font-size: .75rem; font-weight: 700; color: #835800; }
+.qc-modal { margin: auto; width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-card); color: var(--color-ink); box-shadow: 0 25px 50px -12px rgb(31 45 61 / .45); }
+.qc-modal[open] { display: flex; flex-direction: column; animation: pop-in 180ms ease-out both; }
+.qc-modal::backdrop { background: rgb(31 45 61 / .45); }
+.qc-modal header, .qc-modal footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1.1rem; }
+.qc-modal h3 { font-weight: 800; font-size: 1.0625rem; color: var(--color-navy); }
+.qc-modal .qc-seg { padding: 0 1.1rem .75rem; }
+.qc-vendors { overflow-y: auto; min-height: 0; border-block: 1px solid var(--color-line); padding: 0 1.1rem; }
+.qc-vendors li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--color-line); font-size: .875rem; font-weight: 700; }
+.qc-vendors li:last-child { border-bottom: 0; }
+.qc-grades { display: flex; flex: none; border: 1px solid var(--color-line); border-radius: .6rem; overflow: hidden; }
+.qc-grades label { cursor: pointer; }
+.qc-grades label + label { border-left: 1px solid var(--color-line); }
+.qc-grades input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.qc-grades span { display: grid; place-items: center; width: 2.75rem; height: 2.25rem; }
+.qc-grades input:checked + span { background: var(--color-navy); color: #fff; }
+.qc-grades input:focus-visible + span { outline: 2px solid var(--color-navy); outline-offset: -4px; box-shadow: inset 0 0 0 4px #fff; }
+.qc-modal footer button:disabled { opacity: .45; cursor: default; }
+
+.qc-note.grade-note { padding-top: .5rem; }
+
+/* MUI Dialog paper */
+.qc-modal.MuiPaper-root { width: min(34rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-card); color: var(--color-ink); box-shadow: 0 25px 50px -12px rgb(31 45 61 / .45); font-family: var(--font-sans); }
+.qc-dialog-root .qc-backdrop { background: rgb(31 45 61 / .45); }
